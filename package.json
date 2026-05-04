@@ -1,0 +1,14 @@
+{
+  "name": "saas-pricing-intel-mcp",
+  "version": "1.0.0",
+  "description": "SaaS Pricing Intelligence MCP for AI procurement agents and SaaS buyers. Real-time benchmarks per category (CRM, observability, dev tools, AI assistants, data warehouse), negotiation leverage points, seat optimization, renewal timing, competitor pricing intel.",
+  "main": "dist/main.js",
+  "type": "module",
+  "scripts": { "build": "tsc", "start": "node dist/main.js", "dev": "npx ts-node src/main.ts" },
+  "keywords": ["mcp", "saas-pricing", "procurement", "vendr", "negotiation", "ai-agent", "b2b-buying"],
+  "author": "Elisabeth Hitz <elibierhitz@gmail.com>",
+  "license": "MIT",
+  "dependencies": { "@modelcontextprotocol/sdk": "^1.0.0" },
+  "devDependencies": { "@types/node": "^20.0.0", "typescript": "^5.3.0", "ts-node": "^10.9.0" },
+  "engines": { "node": ">=18.0.0" }
+}
