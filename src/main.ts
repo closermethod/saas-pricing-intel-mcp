@@ -22,7 +22,7 @@ const MCP_META = {
   version: "1.0.0",
   last_verified: "2026-Q2",
   author: "Elisabeth Hitz",
-  homepage: "https://elisabethhitz-mcp.netlify.app",
+  homepage: "https://mcp.elisabethhitz.com",
   github: "https://github.com/closermethod/saas-pricing-intel-mcp",
   jurisdiction_caveat: "Pricing benchmarks based on publicly-available data. Verify against vendor quotes. Not financial advice.",
 };
