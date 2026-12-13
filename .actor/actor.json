@@ -1,7 +1,7 @@
 {
   "actorSpecification": 1,
   "name": "saas-pricing-intel-mcp",
-  "title": "SaaS Pricing Intelligence MCP — for AI Procurement + B2B Buyers",
+  "title": "SaaS Pricing Intelligence MCP, for AI Procurement + B2B Buyers",
   "description": "SaaS Pricing Intelligence MCP for AI procurement agents and SaaS buyers. Real-time benchmarks per category (CRM, observability, dev tools, AI assistants, data warehouse), negotiation leverage points, seat optimization, renewal timing, competitor pricing intel.",
   "version": "1.0.0",
   "buildTag": "latest",
