@@ -1,4 +1,4 @@
-# SaaS Pricing Intelligence MCP — for AI Procurement + B2B Buyers
+# SaaS Pricing Intelligence MCP, for AI Procurement + B2B Buyers
 
 SaaS Pricing Intelligence MCP for AI procurement agents and SaaS buyers. Real-time benchmarks per category (CRM, observability, dev tools, AI assistants, data warehouse), negotiation leverage points, seat optimization, renewal timing, competitor pricing intel.
 
