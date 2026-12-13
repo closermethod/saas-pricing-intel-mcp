@@ -5,7 +5,7 @@
  * seat optimization advice, renewal timing, competitor pricing intel.
  *
  * For AI procurement agents and SaaS buyers who need structured negotiation
- * intelligence — Vendr/Sastrify charge $$$ for this. Zero MCPs in the space.
+ * intelligence. Vendr/Sastrify charge $$$ for this. Zero MCPs in the space.
  *
  * DISCLAIMER: Pricing benchmarks are based on publicly-available pricing pages,
  * G2 reviews, RepVue / SaaStr / Battery surveys, and reported procurement
@@ -62,7 +62,7 @@ const PRICING_BENCHMARKS: Record<string, any> = {
     category: "Developer Tools (CI/CD, IDE, code review)",
     examples: ["GitHub Enterprise", "GitLab", "CircleCI", "Buildkite", "JetBrains", "Linear", "Cursor"],
     typical_per_seat_monthly: { startup: "$10-30", smb: "$30-100", midmarket: "$100-300", enterprise: "$300-800" },
-    list_vs_negotiated_avg_discount: "10-30% off list — discounts more limited; negotiate features instead",
+    list_vs_negotiated_avg_discount: "10-30% off list, discounts more limited; negotiate features instead",
     negotiation_levers: ["Bundle multiple tools from same vendor", "Open-source contribution credit", "Conference sponsorship trade", "Multi-year"],
     common_overspend: ["Inactive seats (devs left team)", "Premium tier security features unused (SAML, audit)"],
   },
@@ -71,7 +71,7 @@ const PRICING_BENCHMARKS: Record<string, any> = {
     examples: ["Cursor", "GitHub Copilot", "Codeium", "Cody", "11x.ai", "Artisan", "Regie", "Apollo"],
     typical_per_seat_monthly: { startup: "$10-30", smb: "$20-50", midmarket: "$50-150", enterprise: "$200-500+" },
     typical_pricing_model: "Per seat OR per task / per output (e.g. per AI SDR-touched lead)",
-    list_vs_negotiated_avg_discount: "0-20% currently — vendors prioritize logo wins over discounts in 2026",
+    list_vs_negotiated_avg_discount: "0-20% currently, vendors prioritize logo wins over discounts in 2026",
     negotiation_levers: ["Land a logo deal at 50% list price (vendor case study trade)", "Annual prepay", "Multi-year", "Reduce token / call volume tier"],
     common_overspend: ["Per-seat licensing for users who don't use it", "Premium AI model tiers unused", "API call overages from misconfigured agents"],
     market_signal_2026: "AI sales-tech pricing is still being established. Major dispersion. Negotiate aggressively NOW before pricing solidifies (12-18 months).",
@@ -119,15 +119,15 @@ const SEAT_OPTIMIZATION = {
 const RENEWAL_TIMING = {
   optimal_negotiation_window: "Start renewal conversations 90-120 days before contract end. Vendors are most flexible 60-90 days before, locked in <30 days.",
   vendor_fiscal_year_end_advantage: {
-    "Salesforce": "Jan 31 — push for Q4 (Nov-Jan) deal close, expect 15-25% extra discount",
-    "Oracle": "May 31 — Q4 (Mar-May) is best",
-    "Microsoft": "Jun 30 — Q4 (Apr-Jun) is best",
-    "Most others": "Dec 31 — Q4 (Oct-Dec) generally favorable",
+    "Salesforce": "Jan 31, push for Q4 (Nov-Jan) deal close, expect 15-25% extra discount",
+    "Oracle": "May 31. Q4 (Mar-May) is best",
+    "Microsoft": "Jun 30. Q4 (Apr-Jun) is best",
+    "Most others": "Dec 31. Q4 (Oct-Dec) generally favorable",
   },
   red_flags_to_avoid: [
-    "Auto-renewal clauses without notice — review for opt-out window (typically 60-90 days)",
-    "Price-protection clauses that lock in YoY increases (3-7% common) — negotiate cap or fixed pricing for multi-year",
-    "Single-vendor lock-in via data migration friction — keep export rights documented",
+    "Auto-renewal clauses without notice, review for opt-out window (typically 60-90 days)",
+    "Price-protection clauses that lock in YoY increases (3-7% common), negotiate cap or fixed pricing for multi-year",
+    "Single-vendor lock-in via data migration friction, keep export rights documented",
   ],
 };
 
@@ -152,7 +152,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: "get_negotiation_leverage_points",
-      description: "Returns the top negotiation leverage points for a vendor / category — multi-year commits, reference-customer trades, fiscal-year-end timing, feature trims, etc.",
+      description: "Returns the top negotiation leverage points for a vendor / category, multi-year commits, reference-customer trades, fiscal-year-end timing, feature trims, etc.",
       inputSchema: { type: "object", properties: { category: { type: "string", description: "SaaS category (see get_pricing_benchmark for enum)" }, vendor: { type: "string", description: "Specific vendor name (optional)" } }, required: [] },
     },
     {
@@ -167,7 +167,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: "get_competitor_pricing_intel",
-      description: "Returns comparable competitor pricing data so you can credibly threaten to switch — useful when negotiating with incumbents.",
+      description: "Returns comparable competitor pricing data so you can credibly threaten to switch, useful when negotiating with incumbents.",
       inputSchema: { type: "object", properties: { vendor: { type: "string", description: "Current vendor" }, category: { type: "string", description: "Category for comparable competitors" } }, required: ["vendor"] },
     },
   ],
@@ -182,7 +182,7 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
     case "get_pricing_benchmark": {
       const category = (args.category || "crm").toLowerCase();
       const benchmark = PRICING_BENCHMARKS[category] || { error: `No benchmark for category: ${category}. Available: ${Object.keys(PRICING_BENCHMARKS).join(", ")}` };
-      result = { meta: MCP_META, benchmark, audit_recommendation: "Verify against current vendor quote — pricing pages change quarterly. Pull G2 / Battery / Vendr Index for cross-check." };
+      result = { meta: MCP_META, benchmark, audit_recommendation: "Verify against current vendor quote, pricing pages change quarterly. Pull G2 / Battery / Vendr Index for cross-check." };
       break;
     }
     case "get_negotiation_leverage_points": {
@@ -195,7 +195,7 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
       const current = args.current_seat_count || 0;
       const active = args.active_seat_count || 0;
       const utilization = current > 0 ? Math.round((active / current) * 100) : 0;
-      result = { meta: MCP_META, utilization_pct: utilization, status: utilization < 60 ? "RED — aggressive seat reduction recommended before renewal" : utilization < 80 ? "YELLOW — moderate optimization opportunity" : "GREEN — seat utilization healthy", rules: SEAT_OPTIMIZATION.general_rules, thresholds: SEAT_OPTIMIZATION.red_flag_thresholds };
+      result = { meta: MCP_META, utilization_pct: utilization, status: utilization < 60 ? "RED, aggressive seat reduction recommended before renewal" : utilization < 80 ? "YELLOW, moderate optimization opportunity" : "GREEN, seat utilization healthy", rules: SEAT_OPTIMIZATION.general_rules, thresholds: SEAT_OPTIMIZATION.red_flag_thresholds };
       break;
     }
     case "get_renewal_timing_recommendation": {
